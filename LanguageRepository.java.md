@@ -74,3 +74,10 @@ If the language item cannot be found even for the fallback language, some intern
 # File Locations
 - Bundled: `<plugin_name>.jar/lang/<lang_code>.yml`
 - Local: `plugins/<plugin_name>/lang/<lang_code>.yml`
+
+Note that a local language file will be automatically created and used since then.
+If you want to ignore all local language files, you can pass argument `-Dnyaautils.i18n.refreshLangFiles=true`.
+
+# ILocalizer.java
+The sole purpose of this interface is to decouple CommandReceiver with LanguageRepository
+So plugin developers can use CommandReceiver with their own L10n system.
