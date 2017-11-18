@@ -9,7 +9,7 @@ commandHandler = new CommandHandler(this, i18n);
 getCommand("nyaautils").setExecutor(commandHandler);
 getCommand("nyaautils").setTabCompleter((TabCompleter) commandHandler);
 ```
-# Command line arguments
+# Argument Escaping
 Command line is automatically parsed by `CommandReceiver.Arguments` class.  
 Arguments are separated by space, extra spaces between arguments are allowed.  
 Singe argument containing special characters should be embraced by `` ` ``  
@@ -24,6 +24,10 @@ contains five arguments:
 - ``thir`d``
 - `fourt\h`
 - an empty string
+
+# Named Arguments
+`CommandReceiver.Arguments` supports named arguments in this form `key:value`.  
+Check our [testcases](https://github.com/NyaaCat/NyaaCore/blob/master/src/test/java/cat/nyaa/nyaacore/ArgumentsTest.java) for examples
 
 # Subcommands
 A subcommand handler is a field or a method inside a command handler class.  
