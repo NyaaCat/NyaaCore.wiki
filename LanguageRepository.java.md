@@ -76,7 +76,9 @@ If the language item cannot be found even for the fallback language, some intern
 - Local: `plugins/<plugin_name>/lang/<lang_code>.yml`
 
 Note that a local language file will be automatically created and used since then.
-If you want to ignore all local language files, you can pass argument `-Dnyaautils.i18n.refreshLangFiles=true`.
+If you want to ignore all local language files, you can pass argument 
+
+    -Dnyaautils.i18n.refreshLangFiles=true
 
 # ILocalizer.java
 The sole purpose of this interface is to decouple CommandReceiver with LanguageRepository
