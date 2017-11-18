@@ -41,4 +41,33 @@ For example, when preferred language is set to `zh_CN`, an English message may b
 
 If the language item cannot be found even for the fallback language, some internal structures may be printed and a warning will be printed in the console.
 
+# Use Paradigm
 
+``` java
+public class I18n extends LanguageRepository { // You need to extend the LanguageRepository
+    public static I18n instance = null;
+    private String lang = null;
+    private final NyaaUtils plugin;
+
+    @Override
+    protected JavaPlugin getPlugin() { // will be called by super.load()
+        return plugin;
+    }
+
+    @Override
+    protected String getLanguage() { // will be called by super.load()
+        return lang;                 // used to determine the preferred language
+    }
+
+    public I18n(NyaaUtils plugin, String lang) {
+        instance = this;
+        this.plugin = plugin;
+        this.lang = lang;
+        load(); // call load() to load the language items
+    }
+
+    public static String format(@LangKey String key, Object... args) { // Make getFormatted() static so can be used with ease
+        return instance.getFormatted(key, args);
+    }
+}
+```
