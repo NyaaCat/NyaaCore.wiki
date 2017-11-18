@@ -1,4 +1,4 @@
-`LanguageRepository` is the core component about localization for all NyaaCat plugins.
+`LanguageRepository` is the core localization component for all NyaaCat plugins.
 It's extensively used so you can check any of our plugin for usages.
 
 # Language Items
@@ -21,7 +21,24 @@ Language items are also referred to as language key-value pairs. In the example 
 # Internal section & normal section
 Language items have their keys start with `internal.` are internal language items.
 These language items are usually used for internal error message or common prompt shown by
-other components of NyaaCore (e.g. CommandReceiver).
+other components of NyaaCore (e.g. CommandReceiver). The internal items are mainly provided bundled together with NyaaCore and get shared across all plugins using NyaaCore.
 
-So the internal items are mainly provided bundled together with NyaaCore and get shared across all
-plugins using NyaaCore.
+For language items other than internal items, they are normal language items. And is usually provided together with plugins depends on NyaaCore. They provide plugin-specific messages. Specially, plugins can also provide internal section items, which will overwrite the message only for that plugin.
+
+# Language item lookup order
+A language item is selected based on this priority:
+
+1. Prefer language items of selected language rather than fallback language (i.e. `en_US`)
+2. Prefer language items provided by specific plugin rather than those provided by NyaaCore.
+3. Prefer language items in local files rather than in bundled files in jar.
+
+For example, when preferred language is set to `zh_CN`, an English message may be shown if Chinese language item is found in none of these places:
+
+- plugin's config folder
+- plugin jar file
+- NyaaCore config folder
+- NyaaCore jar file
+
+If the language item cannot be found even for the fallback language, some internal structures may be printed and a warning will be printed in the console.
+
+
