@@ -68,6 +68,33 @@ The abstract method `getHelpPrefix` is needed to help one subcommand determine t
 A command handler annotated with `@SubCommand(value="subcmd")` should return `subcmd` as its `helpPrefix`.
 The main command handler should return an empty string.
 
+# Default sub command example
+               +-----------> class Sub1
+               |            +----------+
+               |            | a        | M3
+               |            | <def>    | M4
+               |            | help     |
+               |            +----------+
+    class Root |
+    +--------+ |
+    | sub1   +-^         +-> class Sub2        +-----> class Sub2A
+    | sub2   +-----------+  +----------+       |      +-----------+
+    | sub3   | M1           | b        | M5    |      | b         | M6
+    | <def>  | M2           | <def>    +-------+      | c         | M7
+    | help   |              | help     |              | <def>     | M8
+    +--------+              +----------+              | help      |
+                                                      +-----------+
+
+- `/nct sub1 a` calls M3 with no argument
+- `/nct sub1 b` calls M4 with argument: `b`
+- `/nct sub2 a` calls M8 with argument: `a`
+- `/nct sub2 b` calls M5 with no argument
+- `/nct sub2 c` calls M7 with no argument
+- `/nct sub3 a` calls M1 with argument: `a`
+- `/nct sub4 a` calls M2 with arguments: `sub4` and `a`
+- You have no way to call M6.
+- `Sub2A` is kind of "inlined" into Sub2
+
 # Advanced: Customize subcommand dispatch
 By default, `CommandReceiver` picks the first argument and search for matching subcommand handler.  
 It will print the help message then return if no suitable handler is found.  
